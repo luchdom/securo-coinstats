@@ -1,0 +1,33 @@
+{
+  "id": "luchdom/securo-coinstats",
+  "name": "CoinStats",
+  "description": "Sync the USD value of a CoinStats portfolio as one asset.",
+  "version": "0.1.3",
+  "min_securo_version": "0.23.0",
+  "repository": "https://github.com/luchdom/securo-coinstats",
+  "license": "UNLICENSED",
+  "runtime": {
+    "entrypoint": "coinstats:plugin"
+  },
+  "network": [
+    {"host": "api.coinstats.app", "purpose": "Read a portfolio you own by ID"},
+    {"host": "openapiv1.coinstats.app", "purpose": "Read a shared portfolio using its share token"}
+  ],
+  "contributes": {
+    "integrations": [
+      {
+        "key": "coinstats",
+        "name": "CoinStats",
+        "auth": "credentials",
+        "fields": [
+          {"key": "api_key", "label": "CoinStats API key", "secret": true},
+          {"key": "portfolio_name", "label": "Portfolio display name", "required": false},
+          {"key": "portfolio_id", "label": "CoinStats portfolio ID", "secret": true, "required": false},
+          {"key": "share_token", "label": "CoinStats share token", "secret": true, "required": false}
+        ],
+        "sync_minutes": 720,
+        "provides": ["holdings"]
+      }
+    ]
+  }
+}
